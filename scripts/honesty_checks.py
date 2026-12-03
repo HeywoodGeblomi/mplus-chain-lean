@@ -20,7 +20,8 @@ README rule (deterministic):
     Split README.md into sentences on punctuation (. ! ?) followed by
     whitespace. If a sentence contains a claim word — proves, proved,
     formalizes, or formalized (whole words, case-insensitive) — it must
-    name at least one theorem that actually exists in MplusChain.lean
+    name at least one theorem that actually exists in MplusChain.lean or
+    PhysicalSigns.lean
     (as `Name` or Name). A claim-word sentence that names no such
     theorem fails. This is intentionally a narrow string check, not a
     semantic one. On formalize-ratio the current README is written to
@@ -31,9 +32,9 @@ README rule (deterministic):
 Hash pin:
     FROZEN_v1.sha256 must stay the original 67476f6 file (sha256 of that
     file is hardcoded below) and must contain the original MplusChain.lean
-    line starting f069e2ed9771d2ec.... Then `sha256sum -c` FROZEN_v3.sha256
-    if that file is present, else FROZEN_v2.sha256 if present, else
-    FROZEN_v1.sha256.
+    line starting f069e2ed9771d2ec.... Then `sha256sum -c` FROZEN_v4.sha256
+    if that file is present, else FROZEN_v3.sha256, else FROZEN_v2.sha256,
+    else FROZEN_v1.sha256.
 """
 from __future__ import annotations
 
@@ -55,7 +56,7 @@ MPLUSCHAIN_V1_LINE_PREFIX = "f069e2ed9771d2ec315b659518043d9784fa4f4017569441b6a
 
 CLAIM_WORDS = re.compile(r"\b(proves|proved|formalizes|formalized)\b", re.I)
 THEOREM_DEF = re.compile(r"^\s*theorem\s+([A-Za-z_][A-Za-z0-9_]*)", re.M)
-PRINT_AXIOMS = re.compile(r"#print\s+axioms\s+(?:LucasMplus\.)?([A-Za-z_][A-Za-z0-9_]*)")
+PRINT_AXIOMS = re.compile(r"#print\s+axioms\s+(?:(?:LucasMplus|PhysicalSigns)\.)?([A-Za-z_][A-Za-z0-9_]*)")
 AXIOM_NONE = re.compile(r"'([^']+)' does not depend on any axioms")
 AXIOM_DEP = re.compile(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]")
 SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
@@ -86,9 +87,17 @@ def strip_lean_comments(text: str) -> str:
     return text
 
 
+THEOREM_FILES = ("MplusChain.lean", "PhysicalSigns.lean")
+
+
 def theorems_in_mplus() -> list[str]:
-    text = (ROOT / "MplusChain.lean").read_text()
-    return THEOREM_DEF.findall(text)
+    """Theorem names from MplusChain.lean and, if present, PhysicalSigns.lean."""
+    out: list[str] = []
+    for fname in THEOREM_FILES:
+        p = ROOT / fname
+        if p.is_file():
+            out.extend(THEOREM_DEF.findall(p.read_text()))
+    return out
 
 
 def printed_in_axioms() -> list[str]:
@@ -230,7 +239,7 @@ def hash_pin() -> None:
     if not any(line.startswith("f069e2ed9771d2ec") and "MplusChain.lean" in line for line in body.splitlines()):
         fail("FROZEN_v1.sha256 has no MplusChain.lean line starting f069e2ed9771d2ec")
     ok("FROZEN_v1.sha256 contains the original MplusChain.lean hash line")
-    for label in ("FROZEN_v3.sha256", "FROZEN_v2.sha256", "FROZEN_v1.sha256"):
+    for label in ("FROZEN_v4.sha256", "FROZEN_v3.sha256", "FROZEN_v2.sha256", "FROZEN_v1.sha256"):
         pin = ROOT / label
         if pin.is_file():
             rec = subprocess.run(["sha256sum", "-c", label], cwd=ROOT, text=True, capture_output=True)
@@ -241,7 +250,7 @@ def hash_pin() -> None:
             ok(f"verified {label} against the current tree")
             break
     else:
-        fail("no FROZEN_v3.sha256, FROZEN_v2.sha256, or FROZEN_v1.sha256 to verify")
+        fail("no FROZEN_v4.sha256, FROZEN_v3.sha256, FROZEN_v2.sha256, or FROZEN_v1.sha256 to verify")
 
 
 def main(argv: list[str]) -> None:

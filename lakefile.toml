@@ -1,5 +1,8 @@
 name = "mplusChain"
-defaultTargets = ["MplusChain"]
+defaultTargets = ["MplusChain", "PhysicalSigns"]
 
 [[lean_lib]]
 name = "MplusChain"
+
+[[lean_lib]]
+name = "PhysicalSigns"
