@@ -1,4 +1,5 @@
 import MplusChain
+import PhysicalSigns
 #print axioms LucasMplus.P_eig
 #print axioms LucasMplus.Q_eig
 #print axioms LucasMplus.A_eig
@@ -16,3 +17,38 @@ import MplusChain
 #print axioms LucasMplus.exps_sum_A
 #print axioms LucasMplus.P_exp_three_two_A
 #print axioms LucasMplus.Q_exp_three_A
+#print axioms PhysicalSigns.stored_word_gives_Mplus
+#print axioms PhysicalSigns.stored_deriv_gives_A
+#print axioms PhysicalSigns.stored_block02_is_P
+#print axioms PhysicalSigns.stored_block13_is_Q
+#print axioms PhysicalSigns.stored_A_is_A
+#print axioms PhysicalSigns.stored_cross_entries_zero
+#print axioms PhysicalSigns.stored_block_traces_dets
+#print axioms PhysicalSigns.stored_P_eig
+#print axioms PhysicalSigns.stored_Q_eig
+#print axioms PhysicalSigns.stored_A_eig
+#print axioms PhysicalSigns.phys_word_gives_Mphys
+#print axioms PhysicalSigns.phys_deriv_same_A
+#print axioms PhysicalSigns.phys_block02
+#print axioms PhysicalSigns.phys_block13
+#print axioms PhysicalSigns.phys_cross_entries_zero
+#print axioms PhysicalSigns.phys_block_traces_dets
+#print axioms PhysicalSigns.deriv_block_c0
+#print axioms PhysicalSigns.deriv_block_c1
+#print axioms PhysicalSigns.deriv_block_traces_dets
+#print axioms PhysicalSigns.phys_B0_eig_plus
+#print axioms PhysicalSigns.phys_B0_eig_minus
+#print axioms PhysicalSigns.phys_B1_eig_plus
+#print axioms PhysicalSigns.phys_B1_eig_minus
+#print axioms PhysicalSigns.deriv_C0_eig_plus
+#print axioms PhysicalSigns.deriv_C0_eig_minus
+#print axioms PhysicalSigns.deriv_C1_eig_plus
+#print axioms PhysicalSigns.deriv_C1_eig_minus
+#print axioms PhysicalSigns.eigenvalue_products_one
+#print axioms PhysicalSigns.L18_below
+#print axioms PhysicalSigns.U18_above
+#print axioms PhysicalSigns.L8_below
+#print axioms PhysicalSigns.U8_above
+#print axioms PhysicalSigns.pow_lower_cert
+#print axioms PhysicalSigns.pow_upper_cert
+#print axioms PhysicalSigns.ratio_1399_1400_certificate
