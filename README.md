@@ -20,14 +20,16 @@ You need Lean 4.35.0 (see `lean-toolchain`).
 lake build
 ```
 
-Or check the frozen hash file:
+To verify file hashes:
 
 ```
-sha256sum -c FROZEN_v1.sha256
+sha256sum -c FROZEN_v2.sha256
 ```
+
+`FROZEN_v1.sha256` is the original frozen snapshot, unchanged from commit `67476f6`. It matches that original tree, not this post-formalization tree. `FROZEN_v2.sha256` is the post-formalization hash of the same four files.
 
 ## Status
 
-The Lean file is a computation on stored matrices, not a geometric theorem. The hash file lists the current snapshot hashes (updated in this change because the Lean files changed).
+The Lean file is a computation on stored matrices, not a geometric theorem. `FROZEN_v1.sha256` is the original frozen snapshot, unchanged. `FROZEN_v2.sha256` is the post-formalization hash of the same files.
 
 No files were skipped from the source tree.
