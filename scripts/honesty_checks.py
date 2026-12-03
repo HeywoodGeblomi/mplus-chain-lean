@@ -31,9 +31,9 @@ README rule (deterministic):
 Hash pin:
     FROZEN_v1.sha256 must stay the original 67476f6 file (sha256 of that
     file is hardcoded below) and must contain the original MplusChain.lean
-    line starting f069e2ed9771d2ec.... Then, if FROZEN_v2.sha256 is
-    present, `sha256sum -c` that file (post-formalization tree). Otherwise
-    `sha256sum -c` FROZEN_v1.sha256 (main).
+    line starting f069e2ed9771d2ec.... Then `sha256sum -c` FROZEN_v3.sha256
+    if that file is present, else FROZEN_v2.sha256 if present, else
+    FROZEN_v1.sha256.
 """
 from __future__ import annotations
 
@@ -230,21 +230,18 @@ def hash_pin() -> None:
     if not any(line.startswith("f069e2ed9771d2ec") and "MplusChain.lean" in line for line in body.splitlines()):
         fail("FROZEN_v1.sha256 has no MplusChain.lean line starting f069e2ed9771d2ec")
     ok("FROZEN_v1.sha256 contains the original MplusChain.lean hash line")
-    v2 = ROOT / "FROZEN_v2.sha256"
-    if v2.is_file():
-        rec = subprocess.run(["sha256sum", "-c", "FROZEN_v2.sha256"], cwd=ROOT, text=True, capture_output=True)
-        sys.stdout.write(rec.stdout)
-        sys.stderr.write(rec.stderr)
-        if rec.returncode != 0:
-            fail("sha256sum -c FROZEN_v2.sha256 failed")
-        ok("verified FROZEN_v2.sha256 against the current tree")
+    for label in ("FROZEN_v3.sha256", "FROZEN_v2.sha256", "FROZEN_v1.sha256"):
+        pin = ROOT / label
+        if pin.is_file():
+            rec = subprocess.run(["sha256sum", "-c", label], cwd=ROOT, text=True, capture_output=True)
+            sys.stdout.write(rec.stdout)
+            sys.stderr.write(rec.stderr)
+            if rec.returncode != 0:
+                fail(f"sha256sum -c {label} failed")
+            ok(f"verified {label} against the current tree")
+            break
     else:
-        rec = subprocess.run(["sha256sum", "-c", "FROZEN_v1.sha256"], cwd=ROOT, text=True, capture_output=True)
-        sys.stdout.write(rec.stdout)
-        sys.stderr.write(rec.stderr)
-        if rec.returncode != 0:
-            fail("sha256sum -c FROZEN_v1.sha256 failed")
-        ok("verified FROZEN_v1.sha256 against the current tree")
+        fail("no FROZEN_v3.sha256, FROZEN_v2.sha256, or FROZEN_v1.sha256 to verify")
 
 
 def main(argv: list[str]) -> None:
