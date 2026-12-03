@@ -2,6 +2,7 @@ import MplusChain
 #print axioms LucasMplus.P_eig
 #print axioms LucasMplus.Q_eig
 #print axioms LucasMplus.A_eig
+#print axioms LucasMplus.u2_val
 #print axioms LucasMplus.u3_val
 #print axioms LucasMplus.u2_mul
 #print axioms LucasMplus.u3_mul

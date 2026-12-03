@@ -1,0 +1,34 @@
+name: honesty
+
+# Runs on pushes to main or formalize-ratio, and on pull requests that
+# target either branch. A PR into formalize-ratio (or main) can show a
+# run once GitHub sees this file in the event payload. Pushes only fire
+# after this workflow file has landed on that branch.
+on:
+  push:
+    branches: [main, formalize-ratio]
+  pull_request:
+    branches: [main, formalize-ratio]
+
+permissions:
+  contents: read
+
+jobs:
+  honesty:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and the toolchain pinned in lean-toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fake-proof check
+        run: python3 scripts/honesty_checks.py fake-proof
+
+      - name: README claim check
+        run: python3 scripts/honesty_checks.py readme
+
+      - name: Hash pin
+        run: python3 scripts/honesty_checks.py hashes
