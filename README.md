@@ -31,3 +31,84 @@ sha256sum -c FROZEN_v1.sha256
 The Lean file is a computation on stored matrices, not a geometric theorem. The hash file is the original frozen hash, unchanged.
 
 No files were skipped from the source tree.
+
+## v2: spectrum over Z[√3] and the X(2,0) multi-twist no-go
+
+New modules, added without touching any file pinned by `FROZEN_v1.sha256`
+(`MplusChain.lean`, `Axioms.lean`, `lakefile.toml`, `lean-toolchain`). Because
+`lakefile.toml` is pinned, the new modules are not registered as lake libraries;
+they are compiled directly (see `.github/workflows/ci.yml`).
+
+### `MplusSpectrum.lean`
+
+Imports the frozen `MplusChain.lean`. Over Z[√3] (integer pairs, as in v1) it proves:
+
+- ring laws for Z[√3]; the norm `N(a + b√3) = a² - 3b²`, its multiplicativity,
+  `N(u) = 1`, `u · conj u = 1`; and that Z[√3] has no zero divisors, from
+  `a² = 3b² → a = b = 0` by 3-adic descent on `Nat`;
+- `det P = det Q = det A = 1`;
+- `charPoly P λ = λ² + 14λ + 1 = (λ + u²)(λ + u⁻²)`,
+  `charPoly Q λ = λ² + 4λ + 1 = (λ + u)(λ + u⁻¹)`,
+  `charPoly A λ = λ² - 52λ + 1 = (λ - u³)(λ - u⁻³)`;
+- eigenvalue uniqueness: any `λ` in Z[√3] that has a nonzero eigenvector is one of
+  those two roots (`P_eigen_unique`, `Q_eigen_unique`, `A_eigen_unique`);
+- dominance in the Z[√3] order: `|λ_max| > 1 > |λ_min|` for each matrix, and the
+  exact power identities `|λ_max P| = |λ_max Q|²` and `|λ_max A| = |λ_max Q|³`
+  (no real logarithm is used).
+
+These are still the stored toy-sign matrices of v1. The exact 2:1 remains a
+toy-sign artifact. No physical-sign matrix is formalized here: no stored file in
+`omega-ed6-h1plus-measure` contains one.
+
+### `X20SymplecticNoGo.lean`
+
+The exact multi-twists of the genuine `D = 8` Prym surface `X(2,0)`
+(`ΩE_8(6)`, Lanneau–Nguyen, arXiv:2210.13503, Fig. 4.6), as stored in
+`omega-ed6-h1plus-measure/data/x20_exact_affine.json`:
+
+```
+T_H = [[1,0,0,0],[0,1,0,0],[2,0,1,0],[0,1,0,1]]
+T_V = [[1,0,1/2,0],[0,1,0,1],[0,0,1,0],[0,0,0,1]]
+```
+
+together with their inverses, over core Lean `Rat`. It proves:
+
+- all four generators are symplectic for `J` (the form that pairs coordinates
+  `(0,2)` and `(1,3)`), and every word in the four letters evaluates to a
+  symplectic matrix (`evalWord_symp`);
+- every word is block-diagonal on `(0,2)` and `(1,3)`, and both blocks have
+  determinant 1 (`evalWord_blockDiag`, `det_blocks_one`);
+- all-words conjugacy: `D = diag(2, 1)` in `GL(2, Q)` satisfies
+  `D · B1(w) · D⁻¹ = B2(w)` for every word `w` (`all_words_conj`);
+- hence for every word the blocks have equal trace, equal determinant, equal
+  characteristic polynomial, and the same rational roots of it; and for the
+  max-entry norm, `‖B1 w‖ / 2 ≤ ‖B2 w‖ ≤ 2 ‖B1 w‖`, also for every power
+  `B1(w)^n`, `B2(w)^n` (`norm_sandwich`, `norm_sandwich_pow`).
+
+Reading (informal, not formalized): the two `H_1^+` blocks grow at the same rate
+along every word, periodic orbit, or random walk in `⟨T_H, T_V⟩`, so the ratio is
+`1 : 1` there. Limits and logarithms are not formalized. Nothing is claimed about
+generators outside `⟨T_H, T_V⟩` or about the Masur–Veech average.
+
+Tier 3 is not included. In `x20_exact_affine.json` the silver unit blocks are
+marked "field-compatible candidates, not yet proved to be φ_* for an affine
+diffeomorphism of the polygon", and the butterfly lifts in
+`x20_certified_butterfly.json` are described as part of an incomplete generating
+set. No third geometric generator is formalized.
+
+### `AxiomsV2.lean`
+
+`#print axioms` audit for the v2 theorems. Each depends only on `propext`,
+`Classical.choice`, `Quot.sound`, or on no axioms.
+
+### Checking v2
+
+```
+sha256sum -c FROZEN_v1.sha256
+lake build
+mkdir -p .lake/build/lib/lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/MplusSpectrum.olean MplusSpectrum.lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/X20SymplecticNoGo.olean X20SymplecticNoGo.lean
+lake env lean -DwarningAsError=true AxiomsV2.lean
+python3 check_nosorry.py MplusChain.lean Axioms.lean MplusSpectrum.lean X20SymplecticNoGo.lean AxiomsV2.lean
+```
