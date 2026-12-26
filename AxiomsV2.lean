@@ -2,6 +2,8 @@ import MplusSpectrum
 import X20SymplecticNoGo
 import X20PolygonHomology
 import X20SymmetryBreak
+import ModelBFamily
+import X8VeechSpectrum
 
 -- AxiomsV2.lean: axiom audit for the v2 and v3 modules. The frozen Axioms.lean is unchanged.
 #print axioms MplusSpectrum.sq_eq_three_sq
@@ -60,3 +62,83 @@ import X20SymmetryBreak
 #print axioms X20Break.ratio_gt_3_cert
 #print axioms X20Break.ratio_gt_31_10_cert
 #print axioms X20Break.x20_symmetry_break_certificate
+
+#print axioms ModelBFamily.tauOp_holD_neg
+#print axioms ModelBFamily.TH_op_param_symp
+#print axioms ModelBFamily.TV_op_param_symp
+#print axioms ModelBFamily.TH_op_param_comm_tau
+#print axioms ModelBFamily.TV_op_param_comm_tau
+#print axioms ModelBFamily.TH_param_from_polygon
+#print axioms ModelBFamily.TV_param_from_polygon
+#print axioms ModelBFamily.TH_param_symp
+#print axioms ModelBFamily.TV_param_symp
+#print axioms ModelBFamily.M_param_symp
+#print axioms ModelBFamily.recQuartic_reduction
+#print axioms ModelBFamily.charPoly4_M_param
+#print axioms ModelBFamily.valid_D5
+#print axioms ModelBFamily.valid_D8
+#print axioms ModelBFamily.valid_D12
+#print axioms ModelBFamily.valid_D17
+#print axioms ModelBFamily.TH_5_hol_equiv
+#print axioms ModelBFamily.TV_5_hol_equiv
+#print axioms ModelBFamily.TH_8_hol_equiv
+#print axioms ModelBFamily.TV_8_hol_equiv
+#print axioms ModelBFamily.TH_12_hol_equiv
+#print axioms ModelBFamily.TV_12_hol_equiv
+#print axioms ModelBFamily.TH_17_hol_equiv
+#print axioms ModelBFamily.TV_17_hol_equiv
+#print axioms ModelBFamily.charPoly4_M_5
+#print axioms ModelBFamily.charPoly4_M_8
+#print axioms ModelBFamily.charPoly4_M_12
+#print axioms ModelBFamily.charPoly4_M_17
+#print axioms ModelBFamily.p_5_brackets
+#print axioms ModelBFamily.p_8_brackets
+#print axioms ModelBFamily.p_12_brackets
+#print axioms ModelBFamily.p_17_brackets
+#print axioms ModelBFamily.M_5_ratio_bounds
+#print axioms ModelBFamily.M_8_ratio_bounds
+#print axioms ModelBFamily.M_12_ratio_bounds
+#print axioms ModelBFamily.M_17_ratio_bounds
+#print axioms ModelBFamily.no_universal_two_to_one
+#print axioms ModelBFamily.modelB_ratio_varies_across_discriminants
+#print axioms X8Veech.D_cyls_disjoint
+#print axioms X8Veech.T_diag_op_symp
+#print axioms X8Veech.T_diag_op_comm_tau
+#print axioms X8Veech.D_diag_det_one
+#print axioms X8Veech.D_diag_trace_two
+#print axioms X8Veech.T_diag_op_hol_equiv
+#print axioms X8Veech.D_diag_new_eigendirection
+#print axioms X8Veech.T_diag_from_polygon
+#print axioms X8Veech.T_diag_symp
+#print axioms X8Veech.T_diag_mul_inv
+#print axioms X8Veech.O_cyls_disjoint
+#print axioms X8Veech.T_one_op_symp
+#print axioms X8Veech.T_one_op_comm_tau
+#print axioms X8Veech.D_one_det_one
+#print axioms X8Veech.D_one_trace_two
+#print axioms X8Veech.T_one_op_hol_equiv
+#print axioms X8Veech.D_one_new_eigendirection
+#print axioms X8Veech.T_one_from_polygon
+#print axioms X8Veech.T_one_symp
+#print axioms X8Veech.W1_symp
+#print axioms X8Veech.W2_symp
+#print axioms X8Veech.W3_symp
+#print axioms X8Veech.W4_symp
+#print axioms X8Veech.W5_symp
+#print axioms X8Veech.charPoly4_W1
+#print axioms X8Veech.charPoly4_W2
+#print axioms X8Veech.charPoly4_W3
+#print axioms X8Veech.charPoly4_W4
+#print axioms X8Veech.charPoly4_W5
+#print axioms X8Veech.W1_brackets
+#print axioms X8Veech.W2_brackets
+#print axioms X8Veech.W3_brackets
+#print axioms X8Veech.W4_brackets
+#print axioms X8Veech.W5_brackets
+#print axioms X8Veech.W1_ratio_bounds
+#print axioms X8Veech.W2_ratio_bounds
+#print axioms X8Veech.W3_ratio_bounds
+#print axioms X8Veech.W4_ratio_bounds
+#print axioms X8Veech.W5_ratio_bounds
+#print axioms X8Veech.x8_strict_ratio_variation
+#print axioms X8Veech.x8_two_to_one_fails_both_sides
