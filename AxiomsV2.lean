@@ -4,6 +4,8 @@ import X20PolygonHomology
 import X20SymmetryBreak
 import ModelBFamily
 import X8VeechSpectrum
+import PingPongMinDilatation
+import ModelBMinDilatation
 
 -- AxiomsV2.lean: axiom audit for the v2 and v3 modules. The frozen Axioms.lean is unchanged.
 #print axioms MplusSpectrum.sq_eq_three_sq
@@ -142,3 +144,40 @@ import X8VeechSpectrum
 #print axioms X8Veech.W5_ratio_bounds
 #print axioms X8Veech.x8_strict_ratio_variation
 #print axioms X8Veech.x8_two_to_one_fails_both_sides
+
+#print axioms PingPong.exists_sqrt_extension
+#print axioms PingPong.ping_pong_free_rank2
+#print axioms PingPong.universal_min_trace_strict_len
+#print axioms PingPong.universal_min_trace_ge
+#print axioms PingPong.universal_min_trace_iff
+#print axioms PingPong.universal_min_trace_LU_ge
+#print axioms PingPong.universal_min_trace_LU_iff
+#print axioms PingPong.dilatation_strict_mono
+#print axioms PingPong.dilatation_mono_le
+#print axioms ModelBMinDilatation.ModelBProto.validModelB
+#print axioms ModelBMinDilatation.validModelB_to_proto
+#print axioms ModelBMinDilatation.ModelBProto.isMinimal_iff_quotients
+#print axioms ModelBMinDilatation.TH_modelB_hol_equiv
+#print axioms ModelBMinDilatation.TV_modelB_hol_equiv
+#print axioms ModelBMinDilatation.two_aQ_bQ0_eq
+#print axioms ModelBMinDilatation.two_aQ_bQ1_eq
+#print axioms ModelBMinDilatation.B_rat_sq_D_ge_36
+#print axioms ModelBMinDilatation.two_aF_bF_eq
+#print axioms ModelBMinDilatation.B_rat_sD_ge_six
+#print axioms ModelBMinDilatation.modelB_shear_pos_and_gt_four
+#print axioms ModelBMinDilatation.modelB_nonminimal_ab_ge_15_halves
+#print axioms ModelBMinDilatation.modelB_nonminimal_trace_ge_11_halves
+#print axioms ModelBMinDilatation.modelB_minimal_exact_trace
+#print axioms ModelBMinDilatation.modelB_ping_pong_free_rank2
+#print axioms ModelBMinDilatation.modelB_universal_min_trace_ge
+#print axioms ModelBMinDilatation.modelB_universal_min_trace_iff
+#print axioms ModelBMinDilatation.modelB_universal_min_trace_LU_ge
+#print axioms ModelBMinDilatation.modelB_universal_min_trace_LU_iff
+#print axioms ModelBMinDilatation.modelB_global_min_trace_nonminimal
+#print axioms ModelBMinDilatation.minDilatationPoly_reduction
+#print axioms ModelBMinDilatation.minDilatationPoly_sign_change
+#print axioms ModelBMinDilatation.minDilatation_exact_and_bracket
+#print axioms ModelBMinDilatation.nonminimal_dilatation_gt_531_100
+#print axioms ModelBMinDilatation.modelB_global_min_dilatation_nonminimal
+#print axioms ModelBMinDilatation.modelB_global_min_dilatation_minimal
+#print axioms ModelBMinDilatation.modelB_exists_ordered_field
