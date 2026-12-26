@@ -25,18 +25,20 @@ jobs:
       - name: lake build (frozen target MplusChain)
         run: lake build
 
-      # lakefile.toml is pinned by FROZEN_v1.sha256, so the v2 modules are compiled
+      # lakefile.toml is pinned by FROZEN_v1.sha256, so the v2/v3 modules are compiled
       # directly instead of being registered as lake libraries.
-      - name: Build v2 modules (warnings are errors)
+      - name: Build v2/v3 modules (warnings are errors)
         run: |
           mkdir -p .lake/build/lib/lean
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/MplusSpectrum.olean MplusSpectrum.lean
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/X20SymplecticNoGo.olean X20SymplecticNoGo.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/X20PolygonHomology.olean X20PolygonHomology.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/X20SymmetryBreak.olean X20SymmetryBreak.lean
           lake env lean -DwarningAsError=true Axioms.lean
           lake env lean -DwarningAsError=true AxiomsV2.lean | tee axioms_v2.txt
 
       - name: No sorry / no declared axioms
-        run: python3 check_nosorry.py MplusChain.lean Axioms.lean MplusSpectrum.lean X20SymplecticNoGo.lean AxiomsV2.lean
+        run: python3 check_nosorry.py MplusChain.lean Axioms.lean MplusSpectrum.lean X20SymplecticNoGo.lean X20PolygonHomology.lean X20SymmetryBreak.lean AxiomsV2.lean
 
       - name: Only standard axioms
         run: |
