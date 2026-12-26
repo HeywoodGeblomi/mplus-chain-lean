@@ -173,3 +173,25 @@ Certifies a 5-geodesic dilatation spectrum table in `⟨TH_geom, TV_geom, T_diag
 | `W5 = TV · T_diag⁻¹` | `λ⁴ - 16λ³ + 32λ² - 16λ + 1` | `(1.50, 1.51)` | `(13.75, 13.76)` | `(6, 7)` (**`> 6`**) |
 
 Proves `x8_strict_ratio_variation` (all 5 closed geodesics lie in pairwise-disjoint certified ratio intervals) and `x8_two_to_one_fails_both_sides` (2:1 fails both below and above 2 on the single surface `X_8(2, 1, 0, 0)`).
+
+### `PingPongMinDilatation.lean`
+
+Abstract zero-Mathlib ordered-field formalization of the **Universal Ping-Pong & Minimal-Trace Theorem** for any 2-parabolic subgroup `⟨U_a, L_b⟩ ⊂ SL(2, F)` with `U_a = [[1, a], [0, 1]]`, `L_b = [[1, 0], [-b, 1]]`, `a > 0`, `b > 0`:
+
+- Self-contained ordered field (`OrdField`) and ordered quadratic extension (`QuadExt F Δ`, `exists_sqrt_extension`) library over core Lean 4;
+- **Ping-Pong Free Group Theorem (`ping_pong_free_rank2`):** for `ab ≥ 4`, every non-empty reduced word in `U_a^{±1}, L_b^{±1}` evaluates to a matrix `≠ ±I`, so `⟨U_a, L_b⟩` is free of rank 2;
+- **Universal Minimal-Trace Theorem (`universal_min_trace_ge`, `universal_min_trace_iff`, `universal_min_trace_LU_ge`, `universal_min_trace_LU_iff`):** for `ab > 4` and EVERY cyclically reduced alternating word `w` (`ValidAlt w`), `|tr(W)| ≥ ab - 2`, with equality **if and only if** `w = [(1, 1)]` or `[(-1, -1)]` (i.e. `U_a · L_b`, `U_a⁻¹ · L_b⁻¹`, `L_b · U_a`, `L_b⁻¹ · U_a⁻¹`);
+- **Dilatation Monotonicity (`dilatation_strict_mono`, `dilatation_mono_le`):** for hyperbolic `λ > 1` with `λ + 1/λ = t`, `t₁ < t₂ ↔ λ₁ < λ₂`.
+
+### `ModelBMinDilatation.lean`
+
+Specializes `PingPongMinDilatation.lean` universally across the **entire infinite family** of valid integer Lanneau–Nguyen Model B (`t = 0`) Prym eigenform prototypes `P = (w, h, e)` (`w > 0, h > 0, p = w - e - h > 0, q = 2e + 4h - w > 0`, `D = e² + 4wh`, proved equivalent to integer solutions of `ModelBFamily.ValidModelB`):
+
+- **Universal `Q(√D)` holonomy equivariance (`TH_modelB_hol_equiv`, `TV_modelB_hol_equiv`):** proves `hol(T_H v) = D_H · hol(v)` and `hol(T_V v) = D_V · hol(v)` for EVERY valid prototype `P : ModelBProto` and EVERY `v ∈ H_1(X, Q)`;
+- **Universal shear-product lower bound (`modelB_shear_pos_and_gt_four`, `modelB_ping_pong_free_rank2`):** proves `a > 0`, `b > 0`, and `ab ≥ 13/2 > 4` for EVERY prototype `P`, so `⟨D_H, D_V⟩` is free of rank 2 on every surface in the family;
+- **Exact Global Minimum across all prototypes & all words (`modelB_minimal_exact_trace`, `modelB_global_min_trace_nonminimal`, `modelB_global_min_dilatation_minimal`, `modelB_global_min_dilatation_nonminimal`):**
+  - Attained uniquely (up to positive integer scaling `(d, d, -d)`) at the `D = 5` prototype `(w, h, e) = (1, 1, -1)` (`protoD5`) by the shortest alternating word `D_H · D_V` (and inverse/cyclic shift):
+    - Exact minimal hyperbolic trace: `t_min = ab - 2 = (3 + 3√5)/2 = 3φ ≈ 4.854102`, satisfying `t_min² - 3t_min - 9 = 0` (`4854/1000 < t_min < 4855/1000`);
+    - Exact minimal reciprocal quartic: `P_min(λ) = λ⁴ - 3λ³ - 7λ² - 3λ + 1 = λ²((λ + 1/λ)² - 3(λ + 1/λ) - 9)` (`minDilatationPoly_reduction`);
+    - Certified rational bracket: `λ_min ∈ (46385/10000, 46386/10000)` (`minDilatation_exact_and_bracket`);
+  - Every non-minimal prototype `¬ P.isMinimal` satisfies `ab ≥ 15/2`, hence `|tr(W)| ≥ 11/2 > t_min` and `λ(W) > 531/100 > 46386/10000 > λ_min` for EVERY valid alternating word `W`.

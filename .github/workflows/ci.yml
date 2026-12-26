@@ -36,11 +36,13 @@ jobs:
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/X20SymmetryBreak.olean X20SymmetryBreak.lean
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ModelBFamily.olean ModelBFamily.lean
           lake env lean -DwarningAsError=true -o .lake/build/lib/lean/X8VeechSpectrum.olean X8VeechSpectrum.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/PingPongMinDilatation.olean PingPongMinDilatation.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ModelBMinDilatation.olean ModelBMinDilatation.lean
           lake env lean -DwarningAsError=true Axioms.lean
           lake env lean -DwarningAsError=true AxiomsV2.lean | tee axioms_v2.txt
 
       - name: No sorry / no declared axioms
-        run: python3 check_nosorry.py MplusChain.lean Axioms.lean MplusSpectrum.lean X20SymplecticNoGo.lean X20PolygonHomology.lean X20SymmetryBreak.lean ModelBFamily.lean X8VeechSpectrum.lean AxiomsV2.lean
+        run: python3 check_nosorry.py MplusChain.lean Axioms.lean MplusSpectrum.lean X20SymplecticNoGo.lean X20PolygonHomology.lean X20SymmetryBreak.lean ModelBFamily.lean X8VeechSpectrum.lean PingPongMinDilatation.lean ModelBMinDilatation.lean AxiomsV2.lean
 
       - name: Only standard axioms
         run: |
