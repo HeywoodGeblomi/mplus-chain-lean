@@ -137,3 +137,39 @@ Proves that the genuine polygon vertical multi-twist `TV_geom` breaks the v2 no-
 - `M_geom = TH_geom · TV_geom⁻¹ ∈ Sp(4, Q)` (with hyperbolic `SL(2, Z[√2])` derivative `D_M = [[7+4√2, 2], [3+2√2, 1]]`) has exact reciprocal characteristic polynomial `pM(λ) = λ⁴ - 12λ³ + 26λ² - 12λ + 1` and satisfies Cayley–Hamilton;
 - exact trace-quadratic reduction `pM(λ) = λ² · qM(λ + λ⁻¹)` where `qM(s) = s² - 12s + 24` has exact `Q(√3)` roots `s_1 = 6 + 2√3`, `s_2 = 6 - 2√3` and rational sign-change brackets `2 < 2.53 < s_2 < 2.54 < 9.46 < s_1 < 9.47`;
 - direct rational sign-change brackets on `pM(λ)` pin `λ_2 ∈ (2, 2.05)` and `λ_1 ∈ (9.35, 9.36)`, with certified power bounds `(2.05)³ < 9.35` and `205^31 < 935^10 · 100^21` (informal reading: `λ_1^+ / λ_2^+ > 3.1 > 1`; real numbers and logarithms are not formalized).
+
+## v4: multi-discriminant Model B family and deeper `X_8(2, 1, 0, 0)` Veech spectrum
+
+Adds two further modules (still keeping all four files in `FROZEN_v1.sha256` unchanged):
+
+### `ModelBFamily.lean`
+
+Parametric formalization of the Lanneau–Nguyen Model B (`t = 0`) Prym eigenform family `X_D(w, h, 0, e) ∈ ΩE_D(6) ⊂ H(6)` (`D = e² + 4wh`, `(e + 2h)² < D < (e + 4h)²`), sharing the exact 4-rectangle CW complex, `Ω_8`, `τ_*`, and `H_1^+` Darboux basis of `X20PolygonHomology.lean`. Proves:
+
+- parametric `Q(√D)` holonomy arithmetic and `τ_*`-anti-equivariance for all `(D, w, h, e)`;
+- parametric 8D symplectic preservation, `τ_*`-equivariance, `H_1^+` restriction to `Sp(4, Q)`, and closed-form reciprocal characteristic polynomial for `M_param = TH_param · TV_param⁻¹`;
+- exact `Q(√D)` holonomy equivariance on all 8 basis edges for four verified non-square discriminants:
+  - `D = 5`  `(w=1, h=1, e=-1)`: `M_5`  has `p(λ) = λ⁴ - 7λ³ + 13λ² - 7λ + 1`,  `λ₂ ∈ (1.83, 1.84)`, `λ₁ ∈ (4.39, 4.40)`,  certified ratio `∈ (2, 5/2)`;
+  - `D = 8`  `(w=2, h=1, e=0)`:  `M_8`  has `p(λ) = λ⁴ - 12λ³ + 26λ² - 12λ + 1`, `λ₂ ∈ (2.04, 2.05)`, `λ₁ ∈ (9.35, 9.36)`,  certified ratio `∈ (3, 16/5)`;
+  - `D = 12` `(w=3, h=1, e=0)`:  `M_12` has `p(λ) = λ⁴ - 14λ³ + 32λ² - 14λ + 1`, `λ₂ ∈ (2.18, 2.19)`, `λ₁ ∈ (11.27, 11.28)`, certified ratio `∈ (3, 16/5)`;
+  - `D = 17` `(w=4, h=1, e=1)`:  `M_17` has `p(λ) = λ⁴ - 13λ³ + 28λ² - 13λ + 1`, `λ₂ ∈ (1.95, 1.96)`, `λ₁ ∈ (10.43, 10.44)`, certified ratio `∈ (17/5, 4)`;
+- formal refutation `no_universal_two_to_one` (every `M_D` satisfies `λ₁ > λ₂²` strictly) and cross-discriminant ratio variation `modelB_ratio_varies_across_discriminants`.
+
+### `X8VeechSpectrum.lean`
+
+Derives two genuinely new diagonal parabolic cylinder multi-twists directly from the glued `X_8(2, 1, 0, 0)` polygon:
+
+- `T_diag` (slope `1/√2`, multiplicities `(1,1,1,1)`): exact `SL(2, Q(√2))` parabolic derivative `D_diag = [[-6-5√2, 10+7√2], [-5-(7/2)√2, 8+5√2]]` (`det = 1`, `tr = 2`, fixes `(√2, 1)`) and `Sp(4, Q)` matrix on `H_1^+`;
+- `T_one` (slope `1`, multiplicities `(1,1,1,1)`): exact `SL(2, Q(√2))` parabolic derivative `D_one = [[-9-7√2, 10+7√2], [-10-7√2, 11+7√2]]` (`det = 1`, `tr = 2`, fixes `(1, 1)`) and `Sp(4, Q)` matrix on `H_1^+`.
+
+Certifies a 5-geodesic dilatation spectrum table in `⟨TH_geom, TV_geom, T_diag⟩ ⊂ Sp(4, Q)` on the same surface `X_8(2, 1, 0, 0)`:
+
+| Word | Reciprocal quartic | `λ₂` bracket | `λ₁` bracket | Certified `λ₁⁺/λ₂⁺` bracket |
+|---|---|---|---|---|
+| `W1 = TH⁴ · T_diag⁻¹` | `λ⁴ - 20λ³ + 70λ² - 20λ + 1` | `(4.09, 4.10)` | `(15.59, 15.60)` | `(19/10, 2)` (**`< 2`**) |
+| `W2 = TH · T_diag⁻¹` | `λ⁴ - 8λ³ + 16λ² - 8λ + 1` | `(2.11, 2.12)` | `(5.22, 5.23)` | `(2, 5/2)` |
+| `W3 = TH³ · TV⁻¹` | `λ⁴ - 28λ³ + 90λ² - 28λ + 1` | `(3.30, 3.31)` | `(24.35, 24.36)` | `(5/2, 3)` |
+| `W4 = TH · TV⁻¹` | `λ⁴ - 12λ³ + 26λ² - 12λ + 1` | `(2.04, 2.05)` | `(9.35, 9.36)` | `(3, 4)` |
+| `W5 = TV · T_diag⁻¹` | `λ⁴ - 16λ³ + 32λ² - 16λ + 1` | `(1.50, 1.51)` | `(13.75, 13.76)` | `(6, 7)` (**`> 6`**) |
+
+Proves `x8_strict_ratio_variation` (all 5 closed geodesics lie in pairwise-disjoint certified ratio intervals) and `x8_two_to_one_fails_both_sides` (2:1 fails both below and above 2 on the single surface `X_8(2, 1, 0, 0)`).
