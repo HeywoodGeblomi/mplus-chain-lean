@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and the toolchain pinned in lean-toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Frozen v1 hashes
+        run: sha256sum -c FROZEN_v1.sha256
+
+      - name: lake build (frozen target MplusChain)
+        run: lake build
+
+      # lakefile.toml is pinned by FROZEN_v1.sha256, so the v2 modules are compiled
+      # directly instead of being registered as lake libraries.
+      - name: Build v2 modules (warnings are errors)
+        run: |
+          mkdir -p .lake/build/lib/lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/MplusSpectrum.olean MplusSpectrum.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/X20SymplecticNoGo.olean X20SymplecticNoGo.lean
+          lake env lean -DwarningAsError=true Axioms.lean
+          lake env lean -DwarningAsError=true AxiomsV2.lean | tee axioms_v2.txt
+
+      - name: No sorry / no declared axioms
+        run: python3 check_nosorry.py MplusChain.lean Axioms.lean MplusSpectrum.lean X20SymplecticNoGo.lean AxiomsV2.lean
+
+      - name: Only standard axioms
+        run: |
+          if grep -E "depends on axioms" axioms_v2.txt | grep -vE "\[(propext(, )?)?(Classical\.choice(, )?)?(Quot\.sound)?\]"; then
+            echo "non-standard axiom found"; exit 1
+          fi
+          if grep -E "sorryAx|ofReduceBool|Lean\.trustCompiler" axioms_v2.txt; then
+            echo "unsound axiom found"; exit 1
+          fi
