@@ -112,3 +112,28 @@ lake env lean -DwarningAsError=true -o .lake/build/lib/lean/X20SymplecticNoGo.ol
 lake env lean -DwarningAsError=true AxiomsV2.lean
 python3 check_nosorry.py MplusChain.lean Axioms.lean MplusSpectrum.lean X20SymplecticNoGo.lean AxiomsV2.lean
 ```
+
+## v3: exact X(2,0) polygon homology and symmetry breaking
+
+Adds two new modules (still keeping all four files in `FROZEN_v1.sha256` unchanged) that replace the decoupled `data/x20_exact_affine.json` model of v2 with the exact glued polygon of the Lanneau–Nguyen Model B `D = 8` Prym eigenform `X_8(2, 1, 0, 0) ∈ ΩE_8(6) ⊂ H(6)` (arXiv:1802.04879 Prop. 2.2 / Fig. 2 right; arXiv:2210.13503 §4.4).
+
+### `X20PolygonHomology.lean`
+
+Constructs the 8-dimensional CW homology `H_1(X_8(2, 1, 0, 0), Z)` (single cone point of angle `14π`, genus `g = 4`, 11 edges, 4 rectangular faces in `Q(√2)²`) and proves:
+
+- the exact ribbon-graph intersection matrix `Ω_8` is skew-symmetric and unimodular (`Ω_8 · Ω_8⁻¹ = I_8`);
+- the Prym involution `τ_*` satisfies `τ_*² = I_8`, preserves `Ω_8`, and negates every `Q(√2)` holonomy period (`τ^* ω = -ω`);
+- on the 4D `+1`-eigenspace `H_1^+` Darboux basis `(γL, γS, δL, δS)`, `Ω_8` restricts to `2 · X20.J`;
+- the general Dehn multi-twist operator `dehnMultiTwist` preserves `⟨·, ·⟩` for any pairwise-disjoint cylinder family and commutes with `τ_*` for any `τ`-paired family;
+- instantiated on the exact horizontal and vertical cylinder decompositions of `X_8(2, 1, 0, 0)`, both multi-twists satisfy exact `Q(√2)` holonomy equivariance for all `v ∈ H_1`:
+  `hol(TH_op v) = [[1, 2], [0, 1]] · hol(v)` and `hol(TV_op v) = [[1, 0], [-(3+2√2), 1]] · hol(v)`;
+- on the `H_1^+` Darboux basis, `TH_geom = [[1,0,1,0],[0,1,0,2],[0,0,1,0],[0,0,0,1]]` is block-diagonal, while `TV_geom = [[1,0,0,0],[0,1,0,0],[-2,-2,1,0],[-2,-3,0,1]]` couples the long and short blocks (both proved in `Sp(4, Q)` for `X20.J`).
+
+### `X20SymmetryBreak.lean`
+
+Proves that the genuine polygon vertical multi-twist `TV_geom` breaks the v2 no-go and produces a strictly non-degenerate hyperbolic pseudo-Anosov on `H_1^+`:
+
+- `TV_geom` is not block-diagonal (`TV_geom_not_blockDiag`) and breaks the `diag(2, 1)` conjugacy (`TV_geom_breaks_conjD`);
+- `M_geom = TH_geom · TV_geom⁻¹ ∈ Sp(4, Q)` (with hyperbolic `SL(2, Z[√2])` derivative `D_M = [[7+4√2, 2], [3+2√2, 1]]`) has exact reciprocal characteristic polynomial `pM(λ) = λ⁴ - 12λ³ + 26λ² - 12λ + 1` and satisfies Cayley–Hamilton;
+- exact trace-quadratic reduction `pM(λ) = λ² · qM(λ + λ⁻¹)` where `qM(s) = s² - 12s + 24` has exact `Q(√3)` roots `s_1 = 6 + 2√3`, `s_2 = 6 - 2√3` and rational sign-change brackets `2 < 2.53 < s_2 < 2.54 < 9.46 < s_1 < 9.47`;
+- direct rational sign-change brackets on `pM(λ)` pin `λ_2 ∈ (2, 2.05)` and `λ_1 ∈ (9.35, 9.36)`, with certified power bounds `(2.05)³ < 9.35` and `205^31 < 935^10 · 100^21` (informal reading: `λ_1^+ / λ_2^+ > 3.1 > 1`; real numbers and logarithms are not formalized).
